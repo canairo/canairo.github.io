@@ -256,13 +256,14 @@ for idx, yt in enumerate(urls):
         try:
             title = ydl.extract_info(yt, download=False, process=False).get("title")
             print(yt, title)
-            if title in titles: 
-                print(f"[!] dupe {yt=}")
-            else:
-                titles.append(title)
         except Exception as e:
             print(yt, e)
-            pass
+            continue
+        if title in titles: 
+            print(f"[!] dupe {yt=}")
+            continue
+        else:
+            titles.append(title)
 
 print(f"const titles = {titles}")
 print(f"const urls = {urls}")
