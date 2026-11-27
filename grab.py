@@ -1,8 +1,6 @@
 import requests
 import yt_dlp
 
-urls = open('./about.html', 'r').read().split('\n')
-titles = []
 ydl_opts = {"quiet": True, "no_warnings": True, "cookiesfrombrowser": ("firefox",),}
 ydl = yt_dlp.YoutubeDL(ydl_opts)
 yts = []
@@ -124,7 +122,6 @@ urls = [
       "https://www.youtube.com/watch?v=XX5wk-6Mn5s",
       "https://www.youtube.com/watch?v=6PAoFRUU7GQ",
       "https://www.youtube.com/watch?v=NSy0xVHUXgc",
-      "https://www.youtube.com/watch?v=DuLttNg74xA",
       "https://www.youtube.com/watch?v=HuZTEsvgQko",
       "https://www.youtube.com/watch?v=A8h_iAwg-vc",
       "https://www.youtube.com/watch?v=WilH0XISBUQ",
@@ -252,18 +249,19 @@ urls = [
       "https://www.youtube.com/watch?v=H7ZyZdqLb5Q",
     ]
 
-for idx, yt in enumerate(urls):
-        try:
-            title = ydl.extract_info(yt, download=False, process=False).get("title")
-            print(yt, title)
-        except Exception as e:
-            print(yt, e)
-            continue
-        if title in titles: 
-            print(f"[!] dupe {yt=}")
-            continue
-        else:
-            titles.append(title)
+titles, out_urls = [], []
+for yt in urls:
+    try:
+        title = ydl.extract_info(yt, download=False, process=False).get("title")
+    except Exception as e:
+        print(yt, e)
+        continue
+    print(yt, title)
+    if title in titles:
+        print(f"[!] dupe {yt=}")
+        continue
+    titles.append(title)
+    out_urls.append(yt)
 
 print(f"const titles = {titles}")
-print(f"const urls = {urls}")
+print(f"const urls = {out_urls}")
