@@ -8,29 +8,15 @@ header {
 }
 
 @font-face {
-  font-family: 'adwaita';
-  src: url('/assets/adwaita.ttf');
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'adwaita';
-  src: url('/assets/adwaita-bold.ttf');
-  font-weight: 700;
-  font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'adwaita';
-  src: url('/assets/adwaita-italic.ttf');
+  font-family: 'unifont';
+  src: url('/assets/unifont.woff');
   font-weight: 400;
   font-style: italic;
 }
 
+
 body {
-  font-family: "Lexend";
+  font-family: "unifont";
   background-color: #fbfbfb;
   font-size: 1.6rem;
   line-height: 2.5rem;
@@ -40,11 +26,6 @@ body {
   flex-direction: column;
   font-weight: 350;
 }
-
-.monospace {
-  font-family: "adwaita";
-}
-
 
 a {
   color: red;
@@ -91,7 +72,7 @@ pre {
 
 .monospace {
   border: 1px solid black;
-  padding-inline: 0.2rem;
+  padding: 0.4rem;
 }
 
 pre::before {
@@ -214,4 +195,8 @@ body::before {
   body::before {
     font-size: 15em;
   }
+}
+
+code span {
+  font-family: 'unifont';
 }
