@@ -24,7 +24,7 @@ for yt in urls:
     out_urls.append(yt)
 
 with open("./cache.json", "w") as f:
-    f.write(json.dumps(cache))
+    f.write(json.dumps(cache, indent=4))
 
 print(f"const titles = {titles}")
 print(f"const urls = {out_urls}")

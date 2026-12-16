@@ -21,7 +21,132 @@
     <main>
       <h3>Preface</h3>
 
-      <p>Once again I was a trainer, facilitator, challenge setter and organizer for this year's iteration of blahajCTF, the premiere beginner cybersecurity competition in Singapore, targeted towards secondary schoolers and junior college students. I will skip all the <a href="https://bleedinghe.art">bleeding-heart</a> sentimentalism: I think it is clear why I continue to contribute my time and effort to this sort of thing, and why I do all of this for basically nothing in return.</p> 
+      <p>Once again I was a trainer, facilitator, challenge setter and organizer for this year's iteration of blahajCTF, the premiere beginner cybersecurity competition in Singapore, targeted towards secondary schoolers and junior college students. I will skip all the <a href="https://bleedinghe.art">bleeding-heart</a> sentimentalism: I think it is clear why I continue to contribute my time and effort to this sort of thing, and why I find it important to do.</p> 
+
+      <p>I'm not sure if I'll have a hand in the next blahaJCTF, due to reasons soon to be outlined in this very post, but I had a wonderful time with all of <a href="https://github.com/sawntoe">my</a> <a href="https://fern89.github.io">friends</a> <a href="https://samuzora.com">and</a> <a href="https://ndgsghdj.github.io">collaborators</a> <a href="https://sherlockholmese.com">and</a> <a href="https://github.com/Warriii">colleagues</a>, and I would not have done it with anyone else.</p>
+
+      <p>Probably everything in our life can be discovered in the process of selfless devotion to other people, and any opportunity we get to do so must be seized as if it is the rarest of diamonds. There is nothing on Earth more important than doing things for other people. I have always believed this to be true. Nothing in this world is ever superfluous, and everything happens for a reason.</p>
+
+      <div class='mdb-image-cont'>
+        <div class='img-wrap'>
+        <img style='width:100%' src='/assets/bctf_banner.png'><br>
+        </div>
+        <i>Flag for one of my finals challenges</i>
+      </div>
+
+
+      <h3>Format</h3>
+
+      <p>This year's blahajCTF followed the same format as per usual. We conducted 10 days of training spread across two weeks, which culminated in an online qualifiers event lasting for 24 hours, and then an on-site finals event lasting for 6 hours.</p>
+
+      <p>I ended up authoring around 15 challenges for both events, of varying quality. I'll write up the two I'm proudest of, <span class='monospace'>rev/python (gangster edition)</span> and <span class='monospace'>rev/I love the world and everything in it.</span>, which easily took the most time and effort to produce.</p>
+
+      <p>Most of my work centered, however, around conducting trainings. I was present for around 8 days, often having to make my way across the island due to obligations at the actual university I'm enrolled at (which is not the National University of Singapore, the venue for trainings). There were days where I had arranged to take some of my final exams early so I could finish and leave as soon as possible, hopping on the yellow line to go to the lecture theatres. There were also days where I went directly back to school after the lessons ended to keep studying. There were days where I was up until 5am due to various obligations to the CTF (either setting challenges or making training materials), and then I would have to wake up at 8am to go conduct classes or facilitate.</p>
+
+      <p>All in all I would not recommend this experience. After blahajCTF finals concluded, I went home and slept for 14 hours straight, feeling entirely unrested, and then continued phasing in and out of REM sleep throughout the afternoon, like a dysfunctional squirrel in the winter. I am still feeling the effects of sleep debt, as I write this I feel barely awake.</p>
+
+      <h3>Troubleshooting</h3>
+
+      <div class='mdb-image-cont'>
+        <div class='img-wrap'>
+        <img style='width:100%' src='/assets/vision.png'><br>
+        </div>
+        <i>Detail from Paul Gauguin's Vision after the Sermon</i>
+      </div>
+
+
+      <p>A lot of my time across the past three weeks has been spent at the worst place on Earth, the National University of Singapore. Every single time I have to take the Circle Line to Kent Ridge it is like Orpheus descending into Hell, except I have no beautiful girl to bring back. I have spent too many mornings antisocially sitting cross-legged on the floor of the train tapping away at my stupid laptop hand-engineering a ROP chain or making more slides. This is deeply embarrassing behaviour, I feel like a Y-Combinator 10x Engineer type whenever I do it, but some things must be done for love.</p>
+
+      <p>Either thrice or four times a week the trainings would begin in a lecture theatre at around 930am, with a rotating array of primary trainers. I was the primary trainer for Binary Exploitation, which was conducted on two different days. On other days I was a facilitator, essentially a roaming ronin walking up and down the steps of the lecture theatre. I wandered these lonely desolate alleyways looking for people who haven't unzipped their Ghidra installations, or for people who haven't installed Ghidra at all, or for people with complicated and beautiful Arch Linux setups whose dotfiles were written entirely by Claude Opus 5.5 so they don't have the technical knowhow to instantiate a Python virtual environment.</p>
+
+      <p>I would estimate around 50 entire manhours of effort across the whole team were dedicated to trying to get people's setups to work. As is commonplace for a workshop like this, the students' environments wildly vary, from default Windows 11 to Chromebooks to Macbooks to vibed CachyOS installations to -- and I'm serious about this one -- this kid who brought a Mac Mini, with a keyboard and monitor to boot. The keyboard had no battery so he couldn't interact with the Mac Mini at all, so the organising team (after verifying we had brought no spare keyboards of our own) tried to yank out one of the keyboards at the front of the Lecture Theatre, the one wired to the projector setup. This did not work. At some point we just gave up.</p>
+
+      <p>Ultimately I tried to make troubleshooting their setups a teachable moment. I am concerned that for some of the students, troubleshooting and typing commands into the console is some ancient shaman widsom entirely unreachable to them, so I try to explain every single step I do when I unzip Ghidra, or install JDK 25, or boot up the Docker daemon. This is all to make it clear that I do these things for a reason, and that no command on this Earth is superfluous. I ask brilliant questions like 'Do you know what <span class='monospace'>docker compose up</span>' does, and then they invariably respond with 'I guess it composes up?' and I go 'yep, that's correct'.</p>
+
+      <p>I think it was around 5 hours into the first proper lesson, Web Exploitation on the third day (first two days were for fundamentals), where we tried to teach them how to properly use Docker to set up challenge environments locally. After around a solid hour of troubleshooting Windows Docker setups (annoying, but rote) across the entire class, it came to our attention that every single Macbook user was failing to successfully configure their local environments.</p>
+
+      <p>This was because the challenge used <a href="https://www.npmjs.com/package/puppeteer">Puppeteer</a>, and there is no ARM-compatible version of Puppeteer. This is an entirely impossible task to troubleshoot, and so I just lied on the floor of the Lecture Theatre in utter defeat for about 5 minutes. Some kid asked if I was alright. Probably not, I don't think. I think Sean eventually got it running, by monkeypatching the Docker containers to use Playwright instead.</p>
+
+      <div class='mdb-image-cont'>
+        <div class='img-wrap'>
+        <img style='width:75%' src='/assets/warningslide.png'><br>
+        </div>
+        <i>One of the slides from the workshop</i>
+      </div>
+
+      <p>It cannot be understated simply how much time was lost just due to troubleshooting technical errors. In an ideal world we would provide everyone with pre-configured computers, but we have to make do with the things that we have. Most students also generally display an incapability to configure these things themselves; i.e. things like WSL installations or Python virtual environments. We would have expected this to be prerequisite knowledge coming into the workshop, but it seems that less and less students simply know their way around computers anymore. It cannot really be blamed on the student, and is simply an obstacle that must be maneuvered around.</p>
+
+      <h3>Facilitating</h3>
+
+      <div class='mdb-image-cont'>
+        <div class='img-wrap'>
+        <img style='width:100%' src='/assets/clinic.png'><br>
+        </div>
+        <i>Detail from Thomas Eakins' The Gross Clinic</i>
+      </div>
+
+
+      <p>The other half of my work as facilitator was catching students up to speed. The task of being a primary trainer (i.e., the person at the front of the Lecture Theatre, breathlessly conducting a class for around 6 hours) is an entirely impossible task. The youth of today live in a world ruthlessly optimized around stealing their attention. They have come of age in a world that wants precisely one thing and one thing only: to take their time. Profound and unyielding superstructures undergird their lives and the sole purpose of this infrastructure is to sucker their attention like gigantic, swirling swarms of remora.</p>
+
+      <p>Anyways it goes without saying that trying to take this attention back is impossible. Here is an itemized list of games or other activities or what-have-you I have seen my students play during lessontime:</p>
+
+      <ol>
+        <li>The Roblox game Arsenal</li>
+        <li>YouTube shorts</li>
+        <li>Geometry Dash</li>
+        <li>Kerbal Space Program</li>
+        <li>Some interactive logic gate simulator? Unsure what this was, but unfortunately the team got banned due to AI usage so they couldn't have tried our hardware badge.</li>
+        <li>A Roblox version of Keep Talking and Nobody Explodes</li>
+        <li>Friday Night Funkin'</li>
+        <li>A Roblox version of Friday Night Funkin'</li>
+        <li>ChatGPT, which was being used to try to solve challenges from Sentinel, which was another cybersecurity programme happening concurrently</li>
+        <li>Claude, which was being used to create an 'automated app' to 'solve all reverse engineering challenges'</li>
+        <li>Minecraft, specifically Crystal PvP</li>
+        <li>Monkeytype</li>
+        <li>Minecraft Education Edition</li>
+        <li><a href="https://pwn.college">pwn.college</a> (This would be fine if we weren't currently teaching Cryptography)</li>
+        <li>Minecraft, specifically some SMP. The student was bridging over a lava pool in the Nether, I snuck behind and pressed W + Spacebar on their laptop so their character fell into the lava and they lost all their progress</li>
+        <li>NF music videos</li>
+        <li>Jet Lag the Game</li>
+        <li>A Roblox version of Counter Strike: Global Offensive</li>
+      </ol>
+
+      <div class='mdb-image-cont'>
+        <div class='img-wrap'>
+        <img style='width:80%' src='/assets/arsenal.png'><br>
+        </div>
+        <i>Promotional content for the Roblox game Arsenal</i>
+      </div>
+
+
+
+
+      <p>Seeing a student playing a video game can be frustrating, but it is important to play it as it lays. There are students I am very lax on due to the fact they have gained my good will: they have been attentive and studious for the first 30 minutes, having completed all the work ahead of schedule. They demonstrate good (not even necessarily perfect or even great) knowledge of the content in conversation, and generally I trust that they will continue to follow along when the trainer requires their attention again. So, I have always let these kids off. They will be mid-Friday-Night-Funkin' chart, I will briefly ask them to pause, they will show me completed worksheets and I will smile and say "carry on".</p>
+
+      <p>Naturally this is not most students. This is also fine, I will just gently nudge them to close the tab and download whatever is necessary and get back to work. The one inexcusable case to me is not when the students are blatantly time-wasting or shirking their responsibilities as students, on the contrary it is when they are <b>bad</b> at the games they are playing. I hate that, seriously. If you are on Monkeytype and you're putting up 90WPM instead of listening in class, then not only are you wasting the trainer's time, you are wasting your own time by being chopped. There are people in the Lecture Theatres on Valorant, and they are genuinely bottom-fragging in their lobby.</p>
+
+      <p>Most facilitation work is a one-on-one endeavour, which typically begins with me asking the student if they're following. They instinctively say 'yes', which is a lie, or alternatively they say 'a little bit', which is still a lie because the real answer is that they have not been following at all. This is okay, because we can get them caught up to speed regardless: it takes about 5 minutes of concentrated, attentive work to get a student to understand, say, type confusion, or endianness, or hexadecimal, or modular arithmetic. At the end of the day these concepts are not so complex, and capturing their attention in an individual capacity is entirely feasible. But, of course, then this would have to be done for most students, all of which are at wildly differing percentages of lost, and so each time I do this it's like trying to plug one individual hole in a canoe with seven thousand splinters all simultaneously leaking water.</p>
+
+      <p>I think I did a fine job, all things considered.</p>
+
+
+      <h3>Teaching</h3>
+
+      <p>As said above, I was the primary teacher for two days. With my friends Nikola and Zihong, we prepared a set of materials for both days. This included worksheets, training challenges, and slides.</p>
+
+      <div class='mdb-image-cont'>
+        <div class='img-wrap'>
+        <img style='width:80%' src='/assets/slide1.png'><br>
+        </div>
+        <i>Slide 32 out of 150 for Pwn Day 2</i>
+      </div>
+
+      <p>I will probably state that this is far more effort than typically expected. We only started setting worksheets in July (for I.YCEP), and prior to that most trainings involved around 4 hours of pure theory delivered via slides, followed by around 4 more hours of throwing the students straight to the wolves by asking them to do actual CTF challenges.</p>
+
+      <p>This is how most trainings prior to July have been conducted, and they are frankly inefficient and not good ways of teaching. The reason why most trainings were conducted like this is simple -- this is how most of the trainers themselves got good.</p>
+
+      <p>As </p>
+
 
     </main>
   </body>
