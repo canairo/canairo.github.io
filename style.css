@@ -11,9 +11,7 @@ header {
   font-family: 'unifont';
   src: url('/assets/unifont.woff');
   font-weight: 400;
-  font-style: italic;
 }
-
 
 body {
   font-family: "unifont";
@@ -181,7 +179,7 @@ body::before {
   content: '⍉';
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -70%);
   font-size: 25em;
   filter: drop-shadow(5px 5px 0px blue);
   z-index: -2;
